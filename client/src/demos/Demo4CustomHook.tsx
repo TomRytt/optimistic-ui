@@ -15,9 +15,9 @@ export function Demo4CustomHook() {
   const { state, isPending, runOptimisticUpdate } = useOptimisticUpdater<CatchState>(initialState);
   const { delay } = useDelay();
 
-  const handleThrow = (ballType: 'pokeball' | 'masterball') => {
+  const handleThrow = (ballType: 'pokeball') => {
     runOptimisticUpdate({
-      // 1️⃣ Optimistic update (both balls show catching with wiggle)
+      // 1️⃣ Optimistic update
       setOptimisticState: (prev) => ({ ...prev, ...getOptimisticState(ballType, true) }),
 
       // 2️⃣ Server validates in background
