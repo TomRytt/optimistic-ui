@@ -16,7 +16,7 @@ export function useOptimisticUpdater<TState>(initialState: TState) {
   }: OptimisticUpdateParams<TState>) => {
     let originalState: TState;
 
-    // 1️⃣ Apply optimistic update immediately
+    // * 1️⃣ Apply optimistic update immediately
     setState((currentState) => {
       originalState = currentState;
       return setOptimisticState(currentState);
@@ -27,11 +27,11 @@ export function useOptimisticUpdater<TState>(initialState: TState) {
     try {
       // 2️⃣ Execute async action
       const result = await asyncAction();
-      // 3️⃣ Update only if this is still the latest operation
+      // 3️⃣ Update State With Result
       setState(result);
       setError(null);
     } catch (err) {
-      // 4️⃣ Rollback if this is still the latest operation
+      // 4️⃣ Rollback on error
       setState(originalState!);
       setError(err as Error);
     } finally {
