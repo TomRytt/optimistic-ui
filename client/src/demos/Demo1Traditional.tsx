@@ -15,8 +15,8 @@ export function Demo1Traditional() {
   const [state, setState] = useState<CatchState>(initialState);
   const { delay } = useDelay();
 
-  // ! PROBLEM: User has to wait - no instant feedback
-  const handleThrow = async (ballType: 'pokeball' | 'masterball') => {
+  const handleThrow = async (ballType: 'pokeball') => {
+    // ! No Instant Feedback
     setState({ caught: false, status: 'catching', currentBall: ballType });
 
     try {
