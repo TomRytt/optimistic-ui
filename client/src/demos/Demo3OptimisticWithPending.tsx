@@ -25,9 +25,9 @@ export function Demo3ReactHook() {
     })
   );
 
-  const handleThrow = (ballType: 'pokeball' | 'masterball') => {
+  const handleThrow = (ballType: 'pokeball') => {
     startTransition(async () => {
-      // 1️⃣ Optimistic update (both balls show catching with wiggle)
+      // 1️⃣ Optimistic update
       setOptimisticState(getOptimisticState(ballType, true));
 
       try {
