@@ -27,10 +27,9 @@ export function Demo2Optimistic() {
     })
   );
 
-  // ! SOLUTION: Update UI instantly - assume success
-  const handleThrow = (ballType: 'pokeball' | 'masterball') => {
+  const handleThrow = (ballType: 'pokeball') => {
     startTransition(async () => {
-      // 1️⃣ Optimistic update - instant success
+      // 1️⃣ Optimistic Update
       setOptimisticState({ caught: true, status: 'caught', caughtWithBall: ballType });
 
       try {
@@ -40,7 +39,6 @@ export function Demo2Optimistic() {
         // 3️⃣ Sync actual state with server response
         sync(setActualState, result, ballType);
       } catch (error) {
-        // 4️⃣ Rollback if server fails
         handleCatchError(setActualState, error);
       }
     });
