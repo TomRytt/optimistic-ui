@@ -3,19 +3,14 @@ import { BallType, CatchState, CatchResponse } from '../types';
 /**
  * Resets state to idle after a delay
  */
-export function reset(
-  setState: (state: CatchState) => void,
-): void {
+export function reset(setState: (state: CatchState) => void): void {
   setState({ caught: false, status: 'idle', currentBall: null });
 }
 
 /**
  * Handles catch errors by resetting state and logging
  */
-export function handleCatchError(
-  setState: (state: CatchState) => void,
-  error: unknown
-): void {
+export function handleCatchError(setState: (state: CatchState) => void, error: unknown): void {
   setState({ caught: false, status: 'idle', currentBall: null });
   console.error('Failed:', error);
 }
@@ -23,15 +18,14 @@ export function handleCatchError(
 /**
  * Common pattern for processing catch results into state
  */
-export function getCatchResultState(
-  result: CatchResponse,
-  ballType: BallType
-): CatchState {
+export function getCatchResultState(result: CatchResponse, ballType: BallType): CatchState {
   return {
     caught: result.success,
     status: result.success ? 'caught' : 'escaped',
     currentBall: null,
     caughtWithBall: result.success ? ballType : null,
+    pokemon: result.pokemon ?? 'charizard',
+    syncMessage: result.message,
   };
 }
 

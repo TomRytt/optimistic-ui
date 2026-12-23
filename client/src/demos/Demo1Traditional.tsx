@@ -9,15 +9,22 @@ import styles from '../styles/demo.module.css';
 const initialState: CatchState = {
   caught: false,
   status: 'idle',
+  pokemon: 'charizard',
 };
 
 export function Demo1Traditional() {
   const [state, setState] = useState<CatchState>(initialState);
   const { delay } = useDelay();
 
-  const handleThrow = async (ballType: 'pokeball') => {
-    // ! No Instant Feedback
-    setState({ caught: false, status: 'catching', currentBall: ballType });
+  // ! PROBLEM: User has to wait - no instant feedback
+  const handleThrow = async (ballType: 'pokeball' | 'masterball') => {
+    setState({
+      caught: false,
+      status: 'catching',
+      currentBall: ballType,
+      pokemon: 'charizard',
+      syncMessage: 'Waiting for server...',
+    });
 
     try {
       // * Server takes configured delay...

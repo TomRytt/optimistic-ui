@@ -9,6 +9,7 @@ import styles from '../styles/demo.module.css';
 const initialState: CatchState = {
   caught: false,
   status: 'idle',
+  pokemon: 'charizard',
 };
 
 export function Demo2Optimistic() {

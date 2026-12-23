@@ -13,9 +13,9 @@ export function Navigation() {
       <Link to="/demo3" className={styles.navLink}>
         Demo 3
       </Link>
-      <Link to="/demo4" className={styles.navLink}>
+      {/* <Link to="/demo4" className={styles.navLink}>
         Demo 4
-      </Link>
+      </Link> */}
     </nav>
   );
 }
