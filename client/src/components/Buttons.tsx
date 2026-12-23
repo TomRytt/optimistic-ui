@@ -7,6 +7,7 @@ interface ButtonsProps {
   onThrowMasterball?: () => void;
   handleReset: () => void;
   disabled?: boolean;
+  resetDisabled?: boolean;
   status: Status;
 }
 
@@ -15,9 +16,11 @@ export function Buttons({
   onThrowMasterball,
   handleReset,
   disabled = false,
+  resetDisabled,
   status,
 }: ButtonsProps) {
-  const showResetButton = status === 'caught' || status === 'escaped';
+  const showResetButton = status === 'caught' || status === 'escaped' || status === 'catching';
+  const isResetDisabled = resetDisabled ?? status === 'catching';
 
   return (
     <>
@@ -48,6 +51,7 @@ export function Buttons({
           <button
             className={`${styles.button} ${styles.reset}`}
             onClick={handleReset}
+            disabled={isResetDisabled}
           >
             Reset
           </button>

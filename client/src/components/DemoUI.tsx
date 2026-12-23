@@ -12,6 +12,7 @@ interface CharizardUIProps {
   showSpinner?: boolean;
   showWiggle?: boolean;
   disableWhenNotIdle?: boolean;
+  syncNotice?: string; // אופציונלי: רק להודעת סנכרון/mismatch מפורשת (למשל בדמו 3)
 }
 
 export function DemoUI({
@@ -22,7 +23,10 @@ export function DemoUI({
   showSpinner = false,
   showWiggle = false,
   disableWhenNotIdle = false,
+  syncNotice,
 }: CharizardUIProps) {
+  const pokemonName = state.pokemon === 'zubat' ? 'Zubat' : 'Charizard';
+
   const getStatusText = () => {
     switch (state.status) {
       case 'idle':
@@ -30,21 +34,28 @@ export function DemoUI({
       case 'catching':
         return 'Catching...';
       case 'caught':
-        return 'Charizard Caught!';
+        return `${pokemonName} Caught!`;
       case 'escaped':
         return 'Charizard Escaped!';
     }
   };
 
   const getStatusClass = () => {
-    return `${styles.status} ${styles[state.status] || ''}`;
+    if (state.status === 'caught') {
+      return state.pokemon === 'zubat'
+        ? `${styles.status} ${styles.caughtMismatch}`
+        : `${styles.status} ${styles.caught}`;
+    }
+
+    return `${styles.status} ${styles[state.status] ?? ''}`;
   };
 
   const shouldShowSpinner = showSpinner && state.status === 'catching';
+  const shouldDisable =
+    state.status === 'catching' || (disableWhenNotIdle && state.status !== 'idle');
 
-  // For demos 1 and 2: disable unless idle
-  // For all demos: disable while catching
-  const shouldDisable = state.status === 'catching' || (disableWhenNotIdle && state.status !== 'idle');
+  const subtext =
+    state.status === 'catching' ? (state.syncMessage ?? 'Syncing with server...') : syncNotice;
 
   return (
     <>
@@ -52,11 +63,28 @@ export function DemoUI({
         {!shouldShowSpinner ? (
           <>
             <Sprite state={state} showWiggle={showWiggle} />
-
             <div className={getStatusClass()}>{getStatusText()}</div>
           </>
         ) : (
           <Spinner />
+        )}
+
+        {subtext && (
+          <p
+            style={{
+              fontSize: '1rem',
+              fontWeight: 600,
+              lineHeight: 1.35,
+              color: '#334155',
+              backgroundColor: '#f1f5f9',
+              padding: '0.4rem 0.9rem',
+              borderRadius: '999px',
+              marginTop: '0.75rem',
+              marginBottom: 0,
+            }}
+          >
+            {subtext}
+          </p>
         )}
       </div>
 
@@ -64,6 +92,7 @@ export function DemoUI({
         onThrowPokeball={onThrowPokeball}
         onThrowMasterball={onThrowMasterball}
         disabled={shouldDisable}
+        resetDisabled={state.status === 'catching'}
         handleReset={handleReset}
         status={state.status}
       />

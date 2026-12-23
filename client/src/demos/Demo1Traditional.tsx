@@ -9,6 +9,7 @@ import styles from '../styles/demo.module.css';
 const initialState: CatchState = {
   caught: false,
   status: 'idle',
+  pokemon: 'charizard',
 };
 
 export function Demo1Traditional() {
@@ -17,7 +18,13 @@ export function Demo1Traditional() {
 
   // ! PROBLEM: User has to wait - no instant feedback
   const handleThrow = async (ballType: 'pokeball' | 'masterball') => {
-    setState({ caught: false, status: 'catching', currentBall: ballType });
+    setState({
+      caught: false,
+      status: 'catching',
+      currentBall: ballType,
+      pokemon: 'charizard',
+      syncMessage: 'Waiting for server...',
+    });
 
     try {
       // * Server takes configured delay...

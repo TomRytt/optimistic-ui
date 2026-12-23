@@ -9,10 +9,12 @@ import styles from '../styles/demo.module.css';
 const initialState: CatchState = {
   caught: false,
   status: 'idle',
+  pokemon: 'charizard',
 };
 
 export function Demo3ReactHook() {
   const [actualState, setActualState] = useState<CatchState>(initialState);
+  const [hasSimulatedMismatch, setHasSimulatedMismatch] = useState(false);
   const { delay } = useDelay();
 
   const [isPending, startTransition] = useTransition();
@@ -27,25 +29,57 @@ export function Demo3ReactHook() {
 
   const handleThrow = (ballType: 'pokeball' | 'masterball') => {
     startTransition(async () => {
-      // 1️⃣ Optimistic update (both balls show catching with wiggle)
-      setOptimisticState(getOptimisticState(ballType, true));
+      // 1️⃣ Optimistic update (catching with wiggle)
+      setOptimisticState({
+        ...getOptimisticState(ballType, true),
+        pokemon: 'charizard',
+        syncMessage: 'Syncing with server...',
+      });
 
       try {
-        // 2️⃣ Server validates in background
-        const result = await catchPokemon(ballType, delay);
+        // 2️⃣ Simulate 200 OK mismatch on first Pokeball throw
+        if (ballType === 'pokeball' && !hasSimulatedMismatch) {
+          await new Promise((resolve) => setTimeout(resolve, delay * 1000));
+          setHasSimulatedMismatch(true);
 
-        // 3️⃣ Sync actual state with server response
-        sync(setActualState, result, ballType);
+          sync(
+            setActualState,
+            {
+              success: true,
+              pokemon: 'zubat',
+              message: '200 OK · Server returned Zubat instead — synced!',
+            },
+            ballType
+          );
+          return;
+        }
+
+        // 3️⃣ Normal server validation (e.g., Master Ball or retry)
+        const result = await catchPokemon(ballType, delay);
+        sync(
+          setActualState,
+          {
+            ...result,
+            pokemon: 'charizard',
+            message:
+              ballType === 'masterball'
+                ? '200 OK · Master Ball confirmed Charizard!'
+                : result.message,
+          },
+          ballType
+        );
       } catch (error) {
-        // 4️⃣ Rollback if server fails
         handleCatchError(setActualState, error);
       }
     });
   };
 
   const handleThrowPokeball = () => handleThrow('pokeball');
-  // const handleThrowMasterball = () => handleThrow('masterball');
-  const handleReset = () => setActualState(initialState);
+  const handleThrowMasterball = () => handleThrow('masterball');
+  const handleReset = () => {
+    setActualState(initialState);
+    setHasSimulatedMismatch(false);
+  };
 
   return (
     <div className={styles.container}>
@@ -53,7 +87,7 @@ export function Demo3ReactHook() {
       <DemoUI
         state={optimisticState}
         onThrowPokeball={handleThrowPokeball}
-        // onThrowMasterball={handleThrowMasterball}
+        onThrowMasterball={handleThrowMasterball}
         handleReset={handleReset}
         showWiggle={isPending}
       />
