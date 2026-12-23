@@ -43,7 +43,7 @@ export function Demo1Traditional() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>Demo 1: Traditional</h1>
+      <h1 className={styles.title}>Demo 1: Classic (Pessimistic)</h1>
       <DemoUI
         state={state}
         onThrowPokeball={handleThrowPokeball}

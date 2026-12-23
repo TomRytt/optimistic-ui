@@ -43,9 +43,10 @@ export function Sprite({ state, showWiggle = false }: SpriteProps) {
   };
 
   const getAnimationClass = () => {
-    if (!showWiggle || !isCatching) return '';
-    if (state.currentBall === 'pokeball') return styles.wiggle || '';
-    if (state.currentBall === 'masterball') return styles.masterPulse || '';
+    if (!showWiggle || (!isCatching && !isCaught)) return '';
+    const ball = isCatching ? state.currentBall : state.caughtWithBall;
+    if (ball === 'pokeball') return styles.wiggle || '';
+    if (ball === 'masterball') return styles.masterPulse || '';
     return '';
   };
 
@@ -57,7 +58,7 @@ export function Sprite({ state, showWiggle = false }: SpriteProps) {
         className={`${styles.sprite} ${getAnimationClass()}`}
       />
 
-      {isCaught && (
+      {(isCatching || isCaught) && (
         <img
           src={caughtPokemonImg}
           alt={isZubat ? 'Zubat revealed' : 'Charizard revealed'}

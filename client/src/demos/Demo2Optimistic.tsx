@@ -17,7 +17,7 @@ export function Demo2Optimistic() {
   const { delay } = useDelay();
 
   // start transition for pending state
-  const [, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
   // use optimistic state for instant UI updates
   const [optimisticState, setOptimisticState] = useOptimistic(
@@ -51,13 +51,21 @@ export function Demo2Optimistic() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>Demo 2: Optimistic</h1>
+      <h1 className={styles.title}>Demo 2: Optimistic (Naive)</h1>
       <DemoUI
         state={optimisticState}
         onThrowPokeball={handleThrowPokeball}
         // onThrowMasterball={handleThrowMasterball}
         handleReset={handleReset}
         disableWhenNotIdle={true}
+        resetDisabled={isPending}
+        statusDisplay={
+          isPending
+            ? { label: 'UI:', message: 'Charizard Caught!' }
+            : actualState.syncMessage
+              ? { label: 'Server:', message: actualState.syncMessage }
+              : undefined
+        }
       />
     </div>
   );

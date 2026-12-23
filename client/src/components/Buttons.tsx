@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Status } from '../types';
 import { DelaySelector } from './DelaySelector';
 import styles from '../styles/charizard.module.css';
@@ -8,6 +9,7 @@ interface ButtonsProps {
   handleReset: () => void;
   disabled?: boolean;
   resetDisabled?: boolean;
+  additionalControl?: ReactNode;
   status: Status;
 }
 
@@ -17,6 +19,7 @@ export function Buttons({
   handleReset,
   disabled = false,
   resetDisabled,
+  additionalControl,
   status,
 }: ButtonsProps) {
   const showResetButton = status === 'caught' || status === 'escaped' || status === 'catching';
@@ -58,6 +61,7 @@ export function Buttons({
         )}
 
         <DelaySelector />
+        {additionalControl}
       </div>
     </>
   );

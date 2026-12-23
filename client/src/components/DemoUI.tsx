@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { CatchState } from '../types';
 import { Buttons } from './Buttons';
 import { Sprite } from './Sprite';
@@ -12,7 +13,14 @@ interface CharizardUIProps {
   showSpinner?: boolean;
   showWiggle?: boolean;
   disableWhenNotIdle?: boolean;
-  syncNotice?: string; // אופציונלי: רק להודעת סנכרון/mismatch מפורשת (למשל בדמו 3)
+  resetDisabled?: boolean;
+  additionalControl?: ReactNode;
+  pendingMessage?: string;
+  errorNotice?: string;
+  statusDisplay?: {
+    label: string;
+    message: string;
+  };
 }
 
 export function DemoUI({
@@ -23,7 +31,11 @@ export function DemoUI({
   showSpinner = false,
   showWiggle = false,
   disableWhenNotIdle = false,
-  syncNotice,
+  resetDisabled,
+  additionalControl,
+  pendingMessage,
+  errorNotice,
+  statusDisplay,
 }: CharizardUIProps) {
   const pokemonName = state.pokemon === 'zubat' ? 'Zubat' : 'Charizard';
 
@@ -55,44 +67,49 @@ export function DemoUI({
     state.status === 'catching' || (disableWhenNotIdle && state.status !== 'idle');
 
   const subtext =
-    state.status === 'catching' ? (state.syncMessage ?? 'Syncing with server...') : syncNotice;
+    state.status === 'catching' ? (state.syncMessage ?? 'Syncing with server...') : pendingMessage;
+  const statusClassName = [
+    getStatusClass(),
+    showWiggle && state.status === 'caught' ? styles.optimisticPending : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <>
       <div className={styles.charizardContainer}>
+        {errorNotice && (
+          <p className={styles.errorToast} role="alert">
+            Something went wrong! Please try again.
+          </p>
+        )}
         {!shouldShowSpinner ? (
           <>
             <Sprite state={state} showWiggle={showWiggle} />
-            <div className={getStatusClass()}>{getStatusText()}</div>
+            <div className={statusClassName}>
+              {statusDisplay ? (
+                <>
+                  <span className={styles.statusLabel}>{statusDisplay.label}</span>
+                  <span className={styles.statusMessage}>{statusDisplay.message}</span>
+                </>
+              ) : (
+                getStatusText()
+              )}
+            </div>
           </>
         ) : (
           <Spinner />
         )}
 
-        {subtext && (
-          <p
-            style={{
-              fontSize: '1rem',
-              fontWeight: 600,
-              lineHeight: 1.35,
-              color: '#334155',
-              backgroundColor: '#f1f5f9',
-              padding: '0.4rem 0.9rem',
-              borderRadius: '999px',
-              marginTop: '0.75rem',
-              marginBottom: 0,
-            }}
-          >
-            {subtext}
-          </p>
-        )}
+        {subtext && <p className={styles.syncMessage}>{subtext}</p>}
       </div>
 
       <Buttons
         onThrowPokeball={onThrowPokeball}
         onThrowMasterball={onThrowMasterball}
         disabled={shouldDisable}
-        resetDisabled={state.status === 'catching'}
+        resetDisabled={resetDisabled ?? state.status === 'catching'}
+        additionalControl={additionalControl}
         handleReset={handleReset}
         status={state.status}
       />

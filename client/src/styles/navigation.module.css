@@ -6,6 +6,7 @@
   background: #2c3e50;
   padding: 1rem;
   display: flex;
+  align-items: center;
   gap: 1.5rem;
   justify-content: center;
   z-index: 1000;
@@ -23,4 +24,40 @@
 
 .navLink:hover {
   background-color: rgba(255, 255, 255, 0.1);
+}
+
+.slidesLink {
+  position: absolute;
+  right: 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.slidesLink:hover {
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 640px) {
+  .nav {
+    gap: 0.25rem;
+    justify-content: flex-start;
+  }
+
+  .navLink {
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .slidesLink {
+    right: 0.5rem;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
 }
