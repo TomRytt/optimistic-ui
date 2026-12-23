@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   background: #2c3e50;
-  padding: 1rem;
+  padding: 0.5rem 1rem;
   display: flex;
   align-items: center;
   gap: 1.5rem;
@@ -15,9 +15,9 @@
 .navLink {
   color: white;
   text-decoration: none;
-  padding: 0.75rem 1.5rem;
+  padding: 0.5rem 1.25rem;
   border-radius: 4px;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
   transition: background 0.2s;
 }
@@ -46,18 +46,20 @@
 
 @media (max-width: 640px) {
   .nav {
-    gap: 0.25rem;
-    justify-content: flex-start;
+    gap: 0.125rem;
+    padding: 0.4rem 0.5rem;
   }
 
   .navLink {
-    padding: 0.75rem;
-    font-size: 1rem;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.9rem;
   }
 
   .slidesLink {
-    right: 0.5rem;
-    padding: 0.5rem;
-    font-size: 0.875rem;
+    position: static;
+    margin-left: auto;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
   }
 }

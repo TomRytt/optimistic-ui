@@ -83,7 +83,12 @@ export function DemoUI({
             Something went wrong! Please try again.
           </p>
         )}
-        {!shouldShowSpinner ? (
+        {shouldShowSpinner ? (
+          <div className={styles.loadingState} role="status" aria-live="polite">
+            <Spinner />
+            {subtext && <p className={styles.syncMessage}>{subtext}</p>}
+          </div>
+        ) : (
           <>
             <Sprite state={state} showWiggle={showWiggle} />
             <div className={statusClassName}>
@@ -96,12 +101,9 @@ export function DemoUI({
                 getStatusText()
               )}
             </div>
+            {subtext && <p className={styles.syncMessage}>{subtext}</p>}
           </>
-        ) : (
-          <Spinner />
         )}
-
-        {subtext && <p className={styles.syncMessage}>{subtext}</p>}
       </div>
 
       <Buttons
